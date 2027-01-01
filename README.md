@@ -1,21 +1,18 @@
 # Student Management System
 
 ## Description
-Xây dựng một hệ thống quản lý sinh viên cơ bản, thể hiện trên console. Sử dụng OOP và CRUD cơ bản
+Xây dựng một hệ thống quản lý sinh viên cơ bản, thể hiện trên console. Sử dụng OOP và CRUD cơ bản.
 
 ## Technologies 
-- Ngôn ngữ lập trình java
+- Ngôn ngữ lập trình java, ArrayList, OOP
 
 ## Folder structure
 .
-│   README.md
-│   
+│   README.md  
 └───src
     │   Main.java
-    │   
     ├───Model
     │       Student.java
-    │       
     └───Service
             StudentService.java
 
@@ -27,4 +24,4 @@ Xây dựng một hệ thống quản lý sinh viên cơ bản, thể hiện tr�
 - Xóa sinh viên với mã số sinh viên người dùng
 
 ## How to run 
-- Chạy hàm main bên trong Main.java
+- chạy file Main.java

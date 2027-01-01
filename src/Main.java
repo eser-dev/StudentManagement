@@ -2,7 +2,7 @@ import Service.StudentService;
 import Model.Student;
 
 import java.util.Scanner;
-import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Main{
 
@@ -10,17 +10,6 @@ public class Main{
     static Scanner scan = new Scanner(System.in);
 
     public static void main(String args[]){
-
-
-        // ========== STUDENT MANAGEMENT ==========
-        // 1. Add student
-        // 2. Show all students
-        // 3. Find student by ID
-        // 4. Edit student
-        // 5. Remove student
-        // 0. Exit
-        // ========================================
-        // Choose:
 
         int userChoice = 1;
         do{
@@ -94,9 +83,9 @@ public class Main{
     }
 
     public static void showStudents(){
-        ArrayList<Student> list = students.showStudents();
+        HashMap<String, Student> list = students.showStudents();
         System.out.println("=== STUDENTS ===");
-        for(Student student : list){
+        for(Student student : list.values()){
             System.out.println(student.toString());
         }
     }

@@ -2,10 +2,10 @@ package Service;
 
 import Model.Student;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 
 public class StudentService {
-    private ArrayList<Student> students = new ArrayList<>();
+    private HashMap<String, Student> students = new HashMap<>();
 
     public boolean addStudent(Student student){
         if(student != null){
@@ -14,24 +14,22 @@ public class StudentService {
                 return false;
             }
 
-            students.add(student);
+            students.put(student.getId(),student);
             return true;
         }
         return false;
     }
 
-    public ArrayList<Student> showStudents(){
-        return new ArrayList<>(students);
+    public HashMap<String, Student> showStudents(){
+        return new HashMap<>(students);
     }
 
     public Student findById(String id){
         if(id == null || id.isBlank()){
             return null;
         }
-        for(Student student : students){
-            if(student.getId().equals(id)){
-                return student;
-            }
+        if(students.containsKey(id)){
+            return students.get(id);
         }
         return null;
     }
@@ -54,7 +52,7 @@ public class StudentService {
     public boolean removeStudent(String id){
         Student student = this.findById(id);
         if(student != null){
-            students.remove(student);
+            students.remove(student.getId());
             return true;
         }
         return false;
@@ -64,10 +62,8 @@ public class StudentService {
         if(id == null || id.isBlank()){
             return false;
         }
-        for(Student student : students){
-            if(student.getId().equals(id)){
-                return true;
-            }
+        if(students.containsKey(id)){
+            return true;
         }
         return false;
     }
