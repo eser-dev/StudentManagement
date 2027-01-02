@@ -69,4 +69,24 @@ public class Student{
     public String toString(){
         return this.getId() + ": " + this.getName() + ", " + this.getAge() + ", " + this.getMajor() + "."; 
     }
+
+    @Override
+    public boolean equals(Object obj){
+        if(obj == this){
+            return true;
+        }
+
+        if(obj == null || obj.getClass() != this.getClass()){
+            return false;
+        }
+
+        Student student = (Student) obj;
+        return this.id.equals(student.getId());
+    }
+
+    // if 2 students have the same id -> they're the same
+    @Override
+    public int hashCode(){
+        return this.id.hashCode();
+    }
 }

@@ -86,7 +86,7 @@ public class Main{
         HashMap<String, Student> list = students.showStudents();
         System.out.println("=== STUDENTS ===");
         for(Student student : list.values()){
-            System.out.println(student.toString());
+            System.out.println(student.toString() + ", HashCode: " + student.hashCode());
         }
     }
 
